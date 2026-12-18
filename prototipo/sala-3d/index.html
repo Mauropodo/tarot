@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sala 3D · Tarot + Orgonitas</title>
+<meta name="claude:search" content="Prototipo móvil de una sala 3D blanca con arcos dorados, sol y luna, donde un carrusel de cartas de tarot gira al deslizar. Al tocar una carta se voltea y muestra su detalle con nombre, mensaje y palabras clave. Estilo claro con acuarelas, hecho con Three.js.">
+<meta name="theme-color" content="#F3F2F2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app" role="region" aria-roledescription="carrusel" aria-label="Cartas de tarot">
+  <canvas id="stage" tabindex="0" aria-label="Sala con las cartas. Desliza para cambiar de carta."></canvas>
+
+  <header class="top">
+    <p class="eyebrow">Déjate elegir</p>
+    <h1>Elige tu carta</h1>
+    <div class="progress"><span id="count">Tienes 3 de 25</span><span class="bar" aria-hidden="true"><i id="bar"></i></span></div>
+  </header>
+
+  <footer class="dock">
+    <div class="who">
+      <p class="eyebrow" id="state"></p>
+      <h2 id="name"></h2>
+      <p class="en" id="en"></p>
+    </div>
+    <div class="row">
+      <button class="ico" id="prev" type="button" aria-label="Carta anterior">‹</button>
+      <button class="btn primary" id="open" type="button">Ver carta</button>
+      <button class="ico" id="next" type="button" aria-label="Carta siguiente">›</button>
+    </div>
+    <div class="links"><button class="btn ghost" id="shuffle" type="button">Déjate elegir</button><button class="btn ghost demo" id="demo" type="button" aria-pressed="false">Ver las 25</button></div>
+  </footer>
+
+  <button class="close" id="close" type="button" aria-label="Cerrar detalle">×</button>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+    <p class="eyebrow" id="sKind"></p>
+    <h2 id="sTitle"></h2>
+    <p class="en" id="sEn"></p>
+    <p class="msg" id="sMsg"></p>
+    <ul class="chips" id="sKw" aria-label="Palabras clave"></ul>
+    <div class="actions">
+      <button class="btn primary" id="sPrimary" type="button"></button>
+      <button class="btn ghost" id="sSecondary" type="button"></button>
+    </div>
+    <p class="note">Textos de ejemplo. Los mensajes definitivos están por escribir.</p>
+  </section>
+
+  <div class="loading" id="loading" role="status">Preparando la sala…</div>
+  <div class="fallback" id="fallback">
+    <p>Tu teléfono no puede mostrar la sala 3D. Aquí tienes tus cartas.</p>
+    <div class="strip" id="strip"></div>
+  </div>
+  <p class="vh" id="live" aria-live="polite"></p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
